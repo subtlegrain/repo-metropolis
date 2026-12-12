@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04060c" />
+    <meta name="description" content="Type any GitHub repo, fly through it as a 3D city." />
+    <title>Repo Metropolis — fly through any GitHub repo as a 3D city</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304060c'/%3E%3Crect x='6' y='14' width='5' height='12' fill='%233178c6'/%3E%3Crect x='13' y='6' width='6' height='20' fill='%23f1e05a'/%3E%3Crect x='21' y='11' width='5' height='15' fill='%23ff5c8a'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" title="Repo Metropolis">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <strong>Repo Metropolis</strong>
+          <small>your codebase, as a skyline</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <form id="repo-form" class="repo-form" autocomplete="off">
+          <span class="prefix">github.com/</span>
+          <input id="repo-input" name="repo" type="text" placeholder="facebook/react" spellcheck="false" aria-label="GitHub repository (owner/repo)" />
+          <button type="submit" id="repo-go"><span>Build city</span><kbd>↵</kbd></button>
+        </form>
+        <div id="recent" class="recent" aria-label="Recent repositories"></div>
+      </div>
+
+      <div class="top-actions">
+        <button id="home-btn" class="icon-btn" title="Reset view (H)" aria-label="Reset view">
+          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="settings-btn" class="icon-btn" title="GitHub token" aria-label="GitHub token settings">
+          <svg viewBox="0 0 24 24" width="17" height="17"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 8-8m-3 3 2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <div id="settings" class="panel popover" hidden>
+          <h3>GitHub token <span class="muted">optional</span></h3>
+          <p>Raises the API limit from 60 to 5,000 requests/hour and unlocks private repos. Stored only in this browser's localStorage.</p>
+          <input id="token-input" type="password" placeholder="ghp_… or github_pat_…" spellcheck="false" autocomplete="off" />
+          <div class="row">
+            <button id="token-clear" class="ghost">Clear</button>
+            <button id="token-save">Save</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="panel left" id="left-panel">
+      <div class="repo-card">
+        <div class="eyebrow" id="repo-eyebrow">Sample city</div>
+        <h2 id="repo-title">—</h2>
+        <p id="repo-desc" class="muted"></p>
+        <div class="stats" id="stats"></div>
+        <div id="repo-warn" class="warn" hidden></div>
+      </div>
+      <div class="section-head">
+        <span>Languages</span>
+        <button id="lang-reset" class="link" hidden>show all</button>
+      </div>
+      <ul id="legend" class="legend"></ul>
+    </aside>
+
+    <aside class="panel right" id="right-panel">
+      <label class="find">
+        <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="find-input" type="search" placeholder="Highlight files…  ( / )" spellcheck="false" autocomplete="off" />
+        <span id="find-count" class="find-count"></span>
+      </label>
+      <div class="section-head"><span>Top 10 largest files</span><span class="muted">click to fly</span></div>
+      <ol id="top10" class="top10"></ol>
+    </aside>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+
+    <div id="loading" class="loading" hidden>
+      <div class="loading-inner">
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div>
+          <div class="loading-title" id="loading-title">Surveying…</div>
+          <div class="loading-sub" id="loading-sub">fetching tree from api.github.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+
+    <footer class="hint">
+      <span><b>drag</b> orbit</span><span><b>scroll</b> zoom</span><span><b>right-drag</b> pan</span><span><b>click</b> tower → GitHub</span><span><b>click</b> plinth → zoom in</span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
